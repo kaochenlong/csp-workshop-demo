@@ -1,0 +1,17 @@
+CSP 基本概念
+
+在沒有 CSP 的情況下，瀏覽器基本上是「來者不拒」的。
+只要是網頁裡出現的 JavaScript，不管是你自己寫的、從 CDN 載入的、
+還是被攻擊者偷偷注入的，瀏覽器都會乖乖執行。
+
+設定了 CSP 之後：
+
+Content-Security-Policy: script-src 'self'
+
+這行設定告訴瀏覽器：「只有從同網域載入的 JavaScript 才能執行。」
+攻擊者注入的 inline script 或是從外部網站載入的腳本，都會被瀏覽器擋下來。
+
+如果有人嘗試注入 script，Console 會顯示：
+
+Refused to execute inline script because it violates the following
+Content Security Policy directive: "script-src 'self'".

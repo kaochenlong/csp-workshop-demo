@@ -1,0 +1,13 @@
+Clickjacking 防禦：X-Frame-Options
+
+在 CSP 出現之前，防禦 Clickjacking 的標準做法是設定 X-Frame-Options HTTP Header：
+
+X-Frame-Options: DENY
+
+這個 Header 告訴瀏覽器：「這個頁面不能被放在任何 iframe 裡面。」
+
+如果你的網站需要被自己的其他頁面嵌入，可以用：
+
+X-Frame-Options: SAMEORIGIN
+
+這樣只有同網域的頁面可以嵌入。

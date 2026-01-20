@@ -1,0 +1,26 @@
+<!-- CSP 設定方式一：在 index.html 加 meta 標籤 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+    />
+    <title>診間叫號系統</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+
+<!--
+優點：
+- 簡單，不需要後端
+
+缺點：
+- 沒辦法使用 report-uri 指令
+- 每次修改都要重新部署前端
+- 沒辦法用 nonce 機制
+-->

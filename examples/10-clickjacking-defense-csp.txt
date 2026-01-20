@@ -1,0 +1,16 @@
+Clickjacking 防禦：CSP frame-ancestors
+
+CSP 提供了更靈活的 frame-ancestors 指令，可以取代 X-Frame-Options：
+
+Content-Security-Policy: frame-ancestors 'self'
+
+這樣設定之後，你的網站只能被同網域的頁面嵌入。
+攻擊者的 evil.com 就沒辦法用 iframe 載入你的網站了。
+
+如果你的網站完全不需要被嵌入 iframe，可以設成：
+
+Content-Security-Policy: frame-ancestors 'none'
+
+frame-ancestors 比 X-Frame-Options 更強大的地方在於，它可以指定多個允許的來源：
+
+Content-Security-Policy: frame-ancestors 'self' https://trusted-partner.com

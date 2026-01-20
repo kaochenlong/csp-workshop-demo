@@ -1,0 +1,25 @@
+<!-- 混合內容攻擊範例 -->
+<!-- 你的網站 https://hospital.com -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>診間叫號系統</title>
+  </head>
+  <body>
+    <!-- 危險：在 HTTPS 頁面載入 HTTP 資源 -->
+    <img src="http://images.example.com/logo.png" />
+
+    <!--
+    問題：HTTP 的流量可以被中間人攻擊竄改
+    攻擊者如果能控制網路（例如在公共 WiFi 上）
+    就可以把這張圖片換成任何東西
+
+    解決方案：使用 CSP 的 upgrade-insecure-requests
+
+    Content-Security-Policy: upgrade-insecure-requests
+
+    這個指令會讓瀏覽器自動把所有 HTTP 請求升級成 HTTPS
+    就算你的 HTML 裡寫的是 http://，瀏覽器也會自動改成 https:// 去請求
+    -->
+  </body>
+</html>
